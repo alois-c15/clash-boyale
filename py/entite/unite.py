@@ -60,7 +60,7 @@ class Unite(Entite):
                 self.cible = None
 
     def on_entite_ajoutee(self, entite: Entite) -> None:
-        if entite == self.cible: return
+        if entite.equipe == self.equipe or entite == self.cible: return
 
         if not self.cible:
             self.cible = entite

@@ -1,4 +1,6 @@
 from entite import Entite, Equipe
+from entite.unite import Unite
+from grille import TAILLE_PETIT
 from pygame import Vector2
 
 class Carte:
@@ -11,3 +13,8 @@ class Carte:
         entite.position = position
 
         return entite
+
+
+CARTES: list[Carte] = [
+    Carte(Unite, taille=TAILLE_PETIT, pv_max=100, vitesse=85, degats=25, portee=15, duree_attaque=1.35)
+]

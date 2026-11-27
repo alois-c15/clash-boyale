@@ -1,8 +1,8 @@
 from grille import Grille, HAUT, BAS, GAUCHE, DROITE, TAILLE_PETIT, TAILLE_GRAND
-from deck.carte import Carte
 from entite import Entite, Equipe
 from entite.emplacement import Emplacement
 from entite.unite import Unite
+from deck import Deck
 
 import pygame
 
@@ -22,7 +22,8 @@ entites: list[Entite] = []
 tour_equipe_1: Emplacement | None = None
 tour_equipe_2: Emplacement | None = None
 
-carte_entite = Carte(Unite, taille=TAILLE_PETIT, pv_max=100, vitesse=85, degats=25, portee=15, duree_attaque=1.35)
+deck_equipe_1 = Deck(EQUIPE_1)
+deck_equipe_2 = Deck(EQUIPE_2)
 
 def ajouter_entite(entite: Entite):
     global entites
@@ -91,9 +92,13 @@ def on_event(e: pygame.event.Event):
             active = pygame.Vector2(grille.case_active.x * grille.TAILLE_CASE + grille.TAILLE_CASE // 2, grille.case_active.y * grille.TAILLE_CASE + grille.TAILLE_CASE // 2)
             equipe = EQUIPE_1 if grille.get_cote(int(grille.case_active.x)) == -1 else EQUIPE_2
 
-            unite = carte_entite.spawn(equipe, active)
+            entite: Entite
+            if equipe == EQUIPE_1:
+                entite = deck_equipe_1.spawn(active)
+            else:
+                entite = deck_equipe_2.spawn(active)
 
-            ajouter_entite(unite)
+            ajouter_entite(entite)
 
 
 start()

@@ -73,10 +73,10 @@ class Deck:
             couleur = Color(159, 8, 201)
             facteur_taille = 1
 
-            if i == self.elixir + 1:
+            if i == self.elixir:
                 facteur_taille = max(0, min(self._regen, 1))
                 couleur = Color(111, 5, 140)
-            elif i >= self.elixir + 1:
+            elif i >= self.elixir:
                 facteur_taille = 0
 
             largeur = (self.TAILLE_BAR_ELIXIR - self.TAILLE_BAR_ELIXIR // 10) * facteur_taille

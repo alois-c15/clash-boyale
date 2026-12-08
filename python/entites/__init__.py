@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from typing import TypeVar
 
 from pygame import Color, Surface, Vector2
 
@@ -43,10 +44,11 @@ class Entite:
         pass
 
 
+T = TypeVar("T", bound="Entite")
 liste_globale: list[Entite] = []
 
 
-def create(base: type[Entite] = Entite, **kwargs) -> Entite:
+def create(base: type[T] = Entite, **kwargs) -> T:
     entite = base(**kwargs)
     liste_globale.append(entite)
 

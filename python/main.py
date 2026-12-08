@@ -2,6 +2,7 @@ import entites
 import gameplay
 import projectiles
 import pygame
+from emplacements.tourelle import Tourelle
 from unites import Unite
 
 pygame.init()
@@ -27,7 +28,6 @@ def start() -> None:
 
 
 def update(t: float) -> None:
-    projectiles.update(t, screen)
 
     for entite in entites.get():
         if not entite.est_vivant():
@@ -35,11 +35,13 @@ def update(t: float) -> None:
             continue
 
     for entite in entites.get():
-        if isinstance(entite, Unite):
+        if isinstance(entite, Unite | Tourelle):
             entite.update_ciblage(entites.get())
             entite.update_attaque(t)
 
         entite.dessiner(screen)
+
+    projectiles.update(t, screen)
 
 
 def on_event(e: pygame.Event) -> None:

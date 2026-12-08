@@ -9,6 +9,9 @@ class Equipe:
     nom: str
     couleur: Color
 
+    def __hash__(self) -> int:
+        return hash((self.nom, type(self.couleur)))
+
 
 class Entite:
     position: Vector2

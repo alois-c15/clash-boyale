@@ -1,3 +1,5 @@
+import time
+
 import pygame
 from pygame import Surface
 
@@ -5,11 +7,17 @@ from entites import Entite
 
 
 class Unite(Entite):
-    def __init__(self, taille: int, pv_max: int, vitesse: int, portee: int) -> None:
+    def __init__(self, taille: int, pv_max: int, vitesse: int, degats: int, portee: int, duree_attaque: float) -> None:
         super().__init__(taille, pv_max)
 
         self.vitesse = vitesse
+
+        self.degats = degats
         self.portee = portee
+
+        self.duree_attaque = duree_attaque
+        self.en_attaque = False
+        self.debut_attaque = -1
 
         self.cible: Entite | None = None
 
@@ -42,6 +50,23 @@ class Unite(Entite):
         if distance > self.portee - (self.taille // 2):
             direction = (self.cible.position - self.position).normalize()
             self.position += direction * self.vitesse * t
+        else:
+            if not self.en_attaque:
+                self.en_attaque = True
+                self.debut_attaque = time.time()
+
+        if self.en_attaque:
+            now = time.time()
+            if now - self.debut_attaque < self.duree_attaque:
+                return
+
+            if self.distance_to(self.cible) > self.portee:
+                return
+
+            self.en_attaque = False
+            self.debut_attaque = -1
+
+            self.cible.pv -= self.degats
 
     def dessiner(self, surface: Surface) -> None:
         pygame.draw.circle(surface, "white", self.position, self.taille // 2)

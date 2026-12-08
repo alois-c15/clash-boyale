@@ -3,6 +3,7 @@ import gameplay
 import projectiles
 import pygame
 from emplacements.tourelle import Tourelle
+from grille import Grille
 from unites import Unite
 
 pygame.init()
@@ -11,6 +12,8 @@ pygame.display.set_caption("Clash Boyale")
 screen = pygame.display.set_mode((1280, 720))
 clock = pygame.Clock()
 is_running = True
+
+grille = Grille()
 
 EQUIPE_1 = entites.Equipe("Equipe 1", pygame.Color(255, 0, 0))
 EQUIPE_2 = entites.Equipe("Equipe 2", pygame.Color(0, 0, 255))
@@ -28,6 +31,7 @@ def start() -> None:
 
 
 def update(t: float) -> None:
+    grille.dessiner(screen)
 
     for entite in entites.get():
         if not entite.est_vivant():

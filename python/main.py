@@ -73,6 +73,16 @@ def on_event(e: pygame.Event) -> None:
         elif e.key == pygame.K_RSHIFT:
             DECK_EQUIPE_2.spawn(grille.vers_centre_case(DECK_EQUIPE_2.curseur))
 
+        if e.key == pygame.K_a:
+            DECK_EQUIPE_1.selection_down()
+        elif e.key == pygame.K_e:
+            DECK_EQUIPE_1.selection_up()
+
+        if e.key == pygame.K_u:
+            DECK_EQUIPE_2.selection_down()
+        elif e.key == pygame.K_o:
+            DECK_EQUIPE_2.selection_up()
+
 
 start()
 while is_running:

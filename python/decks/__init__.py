@@ -6,7 +6,11 @@ from unites import Unite
 
 from .carte import Carte
 
-CARTES_DISPONIBLES: list[Carte] = [Carte("Chevalier", 3, Unite, taille=40, pv_max=100, vitesse=85, degats=25, portee=5, duree_attaque=0.85)]
+CARTES_DISPONIBLES: list[Carte] = [
+    Carte("Chevalier", 3, Unite, taille=40, pv_max=100, vitesse=85, degats=25, portee=6, duree_attaque=0.95),
+    Carte("Gargouille", 2, Unite, taille=25, pv_max=65, vitesse=105, degats=15, portee=3, duree_attaque=0.75),
+    Carte("Géant", 3, Unite, taille=80, pv_max=230, vitesse=45, degats=85, portee=9, duree_attaque=1.45),
+]
 
 
 class Deck:
@@ -28,9 +32,24 @@ class Deck:
         self.RIGHT = right
 
         self.curseur = Vector2(0, 0)
+        self._select = 0
+
+    def selection_up(self) -> None:
+        self._select += 1
+        if self._select >= len(CARTES_DISPONIBLES):
+            self._select = 0
+
+        print(self.equipe.nom, "selection:", CARTES_DISPONIBLES[self._select].nom)
+
+    def selection_down(self) -> None:
+        self._select -= 1
+        if self._select < 0:
+            self._select = len(CARTES_DISPONIBLES) - 1
+
+        print(self.equipe.nom, "selection:", CARTES_DISPONIBLES[self._select].nom)
 
     def spawn(self, position: Vector2) -> None:
-        carte = CARTES_DISPONIBLES[0]
+        carte = CARTES_DISPONIBLES[self._select]
         if self.elixir < carte.cout:
             print("pas assez d'elixir pour spawn", carte.nom)
             return

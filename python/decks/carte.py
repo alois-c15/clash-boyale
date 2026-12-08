@@ -1,0 +1,15 @@
+import entites
+from pygame import Vector2
+
+
+class Carte:
+    def __init__(self, nom: str, cout: int, base: type[entites.Entite], **kwargs) -> None:
+        self.nom = nom
+        self.cout = cout
+
+        self._base = base
+        self._kwargs = kwargs
+
+    def spawn(self, equipe: entites.Equipe, position: Vector2) -> None:
+        entite = entites.create(self._base, equipe=equipe, **self._kwargs)
+        entite.position = position

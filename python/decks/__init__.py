@@ -23,4 +23,7 @@ class Deck:
             print("pas assez d'elixir pour spawn", carte.nom)
             return
 
+        self.elixir -= carte.cout
+
         carte.spawn(self.equipe, position)
+        print(self.equipe.nom, ":", self.elixir, "/", self.ELIXIR_MAX)

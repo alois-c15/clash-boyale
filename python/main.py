@@ -67,6 +67,11 @@ def on_event(e: pygame.Event) -> None:
 
     if e.type == pygame.QUIT:
         is_running = False
+    elif e.type == pygame.KEYDOWN:
+        if e.key == pygame.K_LSHIFT:
+            DECK_EQUIPE_1.spawn(grille.vers_centre_case(DECK_EQUIPE_1.curseur))
+        elif e.key == pygame.K_RSHIFT:
+            DECK_EQUIPE_2.spawn(grille.vers_centre_case(DECK_EQUIPE_2.curseur))
 
 
 start()

@@ -9,7 +9,7 @@ def get_couleur_case(x: int, y: int) -> Color:
 
 
 class Grille:
-    HAUTEUR: int = 18
+    HAUTEUR: int = 15
     LARGEUR: int = 32
     TAILLE_CASE: int = 40
 

@@ -20,8 +20,8 @@ EQUIPE_2 = entites.Equipe("Equipe 2", pygame.Color(0, 0, 255))
 
 
 def start() -> None:
-    gameplay.creer_tours(EQUIPE_1, pygame.Vector2(120, 360))
-    gameplay.creer_tours(EQUIPE_2, pygame.Vector2(1160, 360))
+    gameplay.creer_tours(EQUIPE_1, pygame.Vector2(120, 300))
+    gameplay.creer_tours(EQUIPE_2, pygame.Vector2(1160, 300))
 
     entite_1 = entites.create(Unite, equipe=EQUIPE_1, taille=40, pv_max=100, vitesse=85, degats=25, portee=5, duree_attaque=0.85)
     entite_1.position = pygame.Vector2(400, 360)

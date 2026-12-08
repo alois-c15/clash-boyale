@@ -28,7 +28,10 @@ def start() -> None:
     gameplay.creer_tours(EQUIPE_2, pygame.Vector2(1160, 300), 1)
 
     DECK_EQUIPE_1.spawn(pygame.Vector2(400, 300))
+    DECK_EQUIPE_1.curseur = pygame.Vector2(300, 300)
+
     DECK_EQUIPE_2.spawn(pygame.Vector2(920, 300))
+    DECK_EQUIPE_2.curseur = pygame.Vector2(980, 300)
 
 
 def update(t: float) -> None:

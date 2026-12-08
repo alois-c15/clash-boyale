@@ -77,6 +77,8 @@ class Unite(Entite):
             self.debut_attaque = -1
 
             self.cible.pv -= self.degats
+            if not self.cible.est_vivant():
+                self.cible = None
 
     def dessiner(self, surface: Surface) -> None:
         pygame.draw.circle(surface, self.equipe.couleur, self.position, self.taille // 2)

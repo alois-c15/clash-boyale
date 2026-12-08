@@ -1,3 +1,4 @@
+import entites
 import pygame
 
 pygame.init()
@@ -9,11 +10,14 @@ is_running = True
 
 
 def start() -> None:
-    pass
+    entites.create(entites.Entite, taille=40, pv_max=100)
 
 
 def update(t: float) -> None:
-    pass
+    for entite in entites.get():
+        print(entite.taille, entite.pv_max)
+
+        entite.dessiner(screen)
 
 
 def on_event(e: pygame.Event) -> None:

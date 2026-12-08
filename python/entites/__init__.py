@@ -19,3 +19,23 @@ class Entite:
 
     def dessiner(self, surface: Surface) -> None:
         pass
+
+
+liste_globale: list[Entite] = []
+
+
+def create(base: type[Entite] = Entite, **kwargs) -> Entite:
+    entite = base(**kwargs)
+    liste_globale.append(entite)
+
+    return entite
+
+
+def get() -> list[Entite]:
+    return liste_globale
+
+
+def destroy(entite: Entite) -> None:
+    if entite in liste_globale:
+        liste_globale.remove(entite)
+    del entite

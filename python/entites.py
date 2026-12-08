@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from typing import TypeVar
 
+import pygame
 from pygame import Color, Surface, Vector2
 
 
@@ -14,6 +15,8 @@ class Equipe:
 
 
 class Entite:
+    OFFSET_VIE: int = -3
+
     position: Vector2
 
     def __init__(self, equipe: Equipe, taille: int, pv_max: int) -> None:
@@ -48,7 +51,19 @@ class Entite:
         return int(distance - self.taille)
 
     def dessiner(self, surface: Surface) -> None:
-        pass
+        self._dessiner_vie(surface)
+
+    def _dessiner_vie(self, surface: Surface) -> None:
+        position = self.position + Vector2(0, self.taille // 1.25 + self.OFFSET_VIE)
+        taille_pv = (self.pv / self.pv_max) * self.taille * 1.25
+
+        bg = pygame.Rect(0, position.y, self.taille * 1.25, 4)
+        bg.centerx = position.x
+
+        fill = pygame.Rect(bg.left, bg.top, taille_pv, bg.height)
+
+        pygame.draw.rect(surface, "black", bg)
+        pygame.draw.rect(surface, self.equipe.couleur, fill)
 
 
 T = TypeVar("T", bound="Entite")

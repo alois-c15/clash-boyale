@@ -8,5 +8,7 @@ class Emplacement(Entite):
         super().__init__(equipe, taille, pv_max)
 
     def dessiner(self, surface: Surface) -> None:
+        super().dessiner(surface)
+
         rect = pygame.Rect(self.position.x - self.taille // 2, self.position.y - self.taille // 2, self.taille, self.taille)
         pygame.draw.rect(surface, self.equipe.couleur, rect)

@@ -83,4 +83,5 @@ class Unite(Entite):
                 self.cible = None
 
     def dessiner(self, surface: Surface) -> None:
+        super().dessiner(surface)
         pygame.draw.circle(surface, self.equipe.couleur, self.position, self.taille // 2)

@@ -1,6 +1,9 @@
+import time
+
 import entites
 import pygame
 from pygame import Surface, Vector2
+from pygame.color import Color
 
 liste_globale: list["Projectile"] = []
 
@@ -8,6 +11,7 @@ liste_globale: list["Projectile"] = []
 class Projectile:
     DISTANCE_MAX: int = 300
     HAUTEUR_MAX: int = 50
+    TEMPS_INACTIF: float = 2
 
     def __init__(self, equipe: entites.Equipe, origine: Vector2, cible: Vector2, taille: int, vitesse: int, degats: int) -> None:
         self.equipe = equipe
@@ -25,10 +29,19 @@ class Projectile:
         self.hauteur = self.position.y
 
         self.destroying = False
+
+        self.inactif = False
+        self.debut_inactif = 0
+
         liste_globale.append(self)
 
     def update(self, entites: list[entites.Entite], t: float) -> None:
         if self.destroying:
+            return
+
+        if self.inactif:
+            if time.time() - self.debut_inactif > self.TEMPS_INACTIF:
+                self.destroying = True
             return
 
         distance_parcourue = self.origine.distance_to(self.position)
@@ -45,7 +58,9 @@ class Projectile:
         self.hauteur = 4 * self.HAUTEUR_MAX * alpha * (1 - alpha)
 
         if alpha >= 1:
-            self.destroying = True
+            self.inactif = True
+            self.debut_inactif = time.time()
+
             return
 
         self.position += self.direction * self.vitesse * facteur_vitesse * t
@@ -64,6 +79,10 @@ class Projectile:
 
     def dessiner(self, surface: Surface) -> None:
         if self.destroying:
+            return
+
+        if self.inactif:
+            pygame.draw.circle(surface, Color(75, 75, 75), self.position, self.taille // 2)
             return
 
         pygame.draw.circle(surface, "white", (self.position.x, self.position.y - self.hauteur), self.taille // 2)

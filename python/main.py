@@ -19,8 +19,8 @@ grille = Grille()
 EQUIPE_1 = entites.Equipe("Equipe 1", pygame.Color(255, 0, 0))
 EQUIPE_2 = entites.Equipe("Equipe 2", pygame.Color(0, 0, 255))
 
-DECK_EQUIPE_1 = Deck(EQUIPE_1)
-DECK_EQUIPE_2 = Deck(EQUIPE_2)
+DECK_EQUIPE_1 = Deck(EQUIPE_1, pygame.K_z, pygame.K_s, pygame.K_q, pygame.K_d)
+DECK_EQUIPE_2 = Deck(EQUIPE_2, pygame.K_i, pygame.K_k, pygame.K_j, pygame.K_l)
 
 
 def start() -> None:
@@ -32,6 +32,14 @@ def start() -> None:
 
 
 def update(t: float) -> None:
+    DECK_EQUIPE_1.update(t)
+    DECK_EQUIPE_2.update(t)
+
+    grille.reset_actifs()
+
+    grille.ajouter_actif(grille.vers_case(DECK_EQUIPE_1.curseur))
+    grille.ajouter_actif(grille.vers_case(DECK_EQUIPE_2.curseur))
+
     grille.dessiner(screen)
 
     for entite in entites.get():
@@ -47,9 +55,6 @@ def update(t: float) -> None:
         entite.dessiner(screen)
 
     projectiles.update(t, screen)
-
-    DECK_EQUIPE_1.update(t)
-    DECK_EQUIPE_2.update(t)
 
     DECK_EQUIPE_1.dessiner(screen, -1)
     DECK_EQUIPE_2.dessiner(screen, 1)

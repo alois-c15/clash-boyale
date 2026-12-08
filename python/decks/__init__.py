@@ -98,5 +98,6 @@ class Deck:
 
         overlay = Surface(surface.get_size(), pygame.SRCALPHA)
         pygame.draw.circle(overlay, couleur, self.curseur, 5)
+        pygame.draw.circle(overlay, Color(255, 255, 255, 215), self.curseur, 5, 1)
 
         surface.blit(overlay)

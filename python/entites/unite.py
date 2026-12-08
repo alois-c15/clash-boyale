@@ -21,6 +21,16 @@ class Unite(Entite):
 
         self.cible: Entite | None = None
 
+    def prendre_degats(self, degats: int, origine: "Entite") -> None:
+        super().prendre_degats(degats, origine)
+
+        if not self.cible:
+            self.cible = origine
+            return
+
+        if origine.taille >= self.cible.taille:
+            self.cible = origine
+
     def update_ciblage(self, entites: list[Entite]) -> None:
         if self.cible:
             return

@@ -5,8 +5,11 @@ from entites import Entite
 
 
 class Unite(Entite):
-    def __init__(self, taille: int, pv_max: int) -> None:
+    def __init__(self, taille: int, pv_max: int, vitesse: int, portee: int) -> None:
         super().__init__(taille, pv_max)
+
+        self.vitesse = vitesse
+        self.portee = portee
 
         self.cible: Entite | None = None
 
@@ -32,7 +35,15 @@ class Unite(Entite):
                 print(self.cible)
 
     def update_attaque(self, t: float) -> None:
-        pass
+        if not self.cible:
+            return
+
+        distance = self.position.distance_to(self.cible.position)
+        distance_contact = distance - self.taille - self.cible.taille
+
+        if distance_contact > self.portee - (self.taille // 2):
+            direction = (self.cible.position - self.position).normalize()
+            self.position += direction * self.vitesse * t
 
     def dessiner(self, surface: Surface) -> None:
         pygame.draw.circle(surface, "white", self.position, self.taille // 2)

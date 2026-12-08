@@ -11,10 +11,10 @@ is_running = True
 
 
 def start() -> None:
-    entite_1 = entites.create(Unite, taille=40, pv_max=100)
+    entite_1 = entites.create(Unite, taille=40, pv_max=100, vitesse=85, portee=5)
     entite_1.position = pygame.Vector2(320, 360)
 
-    entite_2 = entites.create(Unite, taille=80, pv_max=150)
+    entite_2 = entites.create(Unite, taille=80, pv_max=150, vitesse=65, portee=5)
     entite_2.position = pygame.Vector2(960, 360)
 
 

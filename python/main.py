@@ -17,6 +17,10 @@ def start() -> None:
 
 def update(t: float) -> None:
     for entite in entites.get():
+        if isinstance(entite, Unite):
+            entite.update_ciblage(entites.get())
+            entite.update_attaque(t)
+
         entite.dessiner(screen)
 
 

@@ -38,10 +38,8 @@ class Unite(Entite):
         if not self.cible:
             return
 
-        distance = self.position.distance_to(self.cible.position)
-        distance_contact = distance - self.taille - self.cible.taille
-
-        if distance_contact > self.portee - (self.taille // 2):
+        distance = self.distance_to(self.cible)
+        if distance > self.portee - (self.taille // 2):
             direction = (self.cible.position - self.position).normalize()
             self.position += direction * self.vitesse * t
 

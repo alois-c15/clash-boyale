@@ -19,6 +19,10 @@ class Entite:
     def pv(self, valeur: int) -> None:
         self._pv = max(0, min(valeur, self.pv_max))
 
+    def distance_to(self, entite: "Entite") -> int:
+        distance = self.position.distance_to(entite.position)
+        return int(distance - self.taille - entite.taille)
+
     def dessiner(self, surface: Surface) -> None:
         pass
 

@@ -1,5 +1,7 @@
+import pygame
 from entites import Equipe
-from pygame import Vector2
+from pygame import Surface, Vector2
+from pygame.color import Color
 from unites import Unite
 
 from .carte import Carte
@@ -9,7 +11,8 @@ CARTES_DISPONIBLES: list[Carte] = [Carte("Chevalier", 3, Unite, taille=40, pv_ma
 
 class Deck:
     ELIXIR_MAX: int = 10
-    ELIXIR_REGEN: float = 1
+    ELIXIR_REGEN: float = 3
+    TAILLE_BAR_ELIXIR: int = 40
 
     def __init__(self, equipe: Equipe) -> None:
         self.equipe = equipe
@@ -39,3 +42,31 @@ class Deck:
             self._regen = 0
 
             print(self.equipe.nom, ":", self.elixir - 1, "->", self.elixir)
+
+    def dessiner(self, surface: Surface, cote: int) -> None:
+        pos_x = 30 if cote == -1 else 1250
+        direction = -1 if cote == 1 else 1
+
+        for i in range(self.ELIXIR_MAX):
+            couleur = Color(159, 8, 201)
+            facteur_taille = 1
+
+            if i == self.elixir + 1:
+                facteur_taille = max(0, min(self._regen, 1))
+                couleur = Color(111, 5, 140)
+            elif i >= self.elixir + 1:
+                facteur_taille = 0
+
+            largeur = (self.TAILLE_BAR_ELIXIR - self.TAILLE_BAR_ELIXIR // 10) * facteur_taille
+
+            x = pos_x + direction * self.TAILLE_BAR_ELIXIR * i
+            if cote == 1:
+                x += ((self.TAILLE_BAR_ELIXIR - self.TAILLE_BAR_ELIXIR // 10) - largeur) - self.TAILLE_BAR_ELIXIR
+
+            rect = pygame.Rect(
+                x,
+                680,
+                largeur,
+                self.TAILLE_BAR_ELIXIR // 3,
+            )
+            pygame.draw.rect(surface, couleur, rect)

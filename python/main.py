@@ -51,6 +51,9 @@ def update(t: float) -> None:
     DECK_EQUIPE_1.update(t)
     DECK_EQUIPE_2.update(t)
 
+    DECK_EQUIPE_1.dessiner(screen, -1)
+    DECK_EQUIPE_2.dessiner(screen, 1)
+
     gameplay.check()
 
 

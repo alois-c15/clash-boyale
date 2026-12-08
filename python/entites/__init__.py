@@ -1,10 +1,20 @@
-from pygame import Surface, Vector2
+from dataclasses import dataclass
+
+from pygame import Color, Surface, Vector2
+
+
+@dataclass
+class Equipe:
+    nom: str
+    couleur: Color
 
 
 class Entite:
     position: Vector2
 
-    def __init__(self, taille: int, pv_max: int) -> None:
+    def __init__(self, equipe: Equipe, taille: int, pv_max: int) -> None:
+        self.equipe = equipe
+
         self.taille = taille
         self.position = Vector2(0, 0)
 

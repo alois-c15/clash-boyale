@@ -9,12 +9,15 @@ screen = pygame.display.set_mode((1280, 720))
 clock = pygame.Clock()
 is_running = True
 
+EQUIPE_1 = entites.Equipe("Equipe 1", pygame.Color(255, 0, 0))
+EQUIPE_2 = entites.Equipe("Equipe 2", pygame.Color(0, 0, 255))
+
 
 def start() -> None:
-    entite_1 = entites.create(Unite, taille=40, pv_max=100, vitesse=85, degats=25, portee=5, duree_attaque=0.85)
+    entite_1 = entites.create(Unite, equipe=EQUIPE_1, taille=40, pv_max=100, vitesse=85, degats=25, portee=5, duree_attaque=0.85)
     entite_1.position = pygame.Vector2(320, 360)
 
-    entite_2 = entites.create(Unite, taille=80, pv_max=150, vitesse=65, degats=35, portee=5, duree_attaque=1.25)
+    entite_2 = entites.create(Unite, equipe=EQUIPE_2, taille=80, pv_max=150, vitesse=65, degats=35, portee=5, duree_attaque=1.25)
     entite_2.position = pygame.Vector2(960, 360)
 
 

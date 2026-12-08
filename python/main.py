@@ -20,6 +20,10 @@ def start() -> None:
 
 def update(t: float) -> None:
     for entite in entites.get():
+        if not entite.est_vivant():
+            entites.destroy(entite)
+            continue
+
         if isinstance(entite, Unite):
             entite.update_ciblage(entites.get())
             entite.update_attaque(t)

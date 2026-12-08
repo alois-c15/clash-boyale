@@ -19,6 +19,9 @@ class Entite:
     def pv(self, valeur: int) -> None:
         self._pv = max(0, min(valeur, self.pv_max))
 
+    def est_vivant(self) -> bool:
+        return self.pv > 0
+
     def distance_to(self, entite: "Entite") -> int:
         distance = self.position.distance_to(entite.position)
         return int(distance - self.taille - entite.taille)

@@ -27,6 +27,7 @@ def update(t: float) -> None:
             entites.destroy(entite)
             continue
 
+    for entite in entites.get():
         if isinstance(entite, Unite):
             entite.update_ciblage(entites.get())
             entite.update_attaque(t)

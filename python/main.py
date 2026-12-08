@@ -1,5 +1,6 @@
 import entites
 import pygame
+from entites.emplacement import Emplacement
 from entites.unite import Unite
 
 pygame.init()
@@ -14,6 +15,12 @@ EQUIPE_2 = entites.Equipe("Equipe 2", pygame.Color(0, 0, 255))
 
 
 def start() -> None:
+    tour_1 = entites.create(Emplacement, equipe=EQUIPE_1, taille=120, pv_max=700)
+    tour_1.position = pygame.Vector2(120, 360)
+
+    tour_2 = entites.create(Emplacement, equipe=EQUIPE_2, taille=120, pv_max=700)
+    tour_2.position = pygame.Vector2(1160, 360)
+
     entite_1 = entites.create(Unite, equipe=EQUIPE_1, taille=40, pv_max=100, vitesse=85, degats=25, portee=5, duree_attaque=0.85)
     entite_1.position = pygame.Vector2(320, 360)
 

@@ -85,7 +85,11 @@ class Projectile:
             pygame.draw.circle(surface, Color(75, 75, 75), self.position, self.taille // 2)
             return
 
+        overlay = pygame.Surface(surface.get_size(), pygame.SRCALPHA)
+        pygame.draw.circle(overlay, Color(0, 0, 0, 75), self.position, int(self.taille * (1 - 0.65 * self.hauteur / self.HAUTEUR_MAX)))
+
         pygame.draw.circle(surface, "white", (self.position.x, self.position.y - self.hauteur), self.taille // 2)
+        surface.blit(overlay)
 
 
 def update(t: float, surface: Surface) -> None:

@@ -46,6 +46,7 @@ def update(t: float) -> None:
         entite.dessiner(screen)
 
     projectiles.update(t, screen)
+    gameplay.check()
 
 
 def on_event(e: pygame.Event) -> None:

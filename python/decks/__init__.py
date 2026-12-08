@@ -27,3 +27,15 @@ class Deck:
 
         carte.spawn(self.equipe, position)
         print(self.equipe.nom, ":", self.elixir, "/", self.ELIXIR_MAX)
+
+    def update(self, t: float) -> None:
+        if self.elixir >= self.ELIXIR_MAX:
+            self.elixir = self.ELIXIR_MAX
+            return
+
+        self._regen += t
+        if self._regen >= 1:
+            self.elixir += 1
+            self._regen = 0
+
+            print(self.equipe.nom, ":", self.elixir - 1, "->", self.elixir)

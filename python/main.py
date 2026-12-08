@@ -47,6 +47,10 @@ def update(t: float) -> None:
         entite.dessiner(screen)
 
     projectiles.update(t, screen)
+
+    DECK_EQUIPE_1.update(t)
+    DECK_EQUIPE_2.update(t)
+
     gameplay.check()
 
 

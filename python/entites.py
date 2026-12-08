@@ -36,12 +36,16 @@ class Entite:
     def est_vivant(self) -> bool:
         return self.pv > 0
 
-    def prendre_degats(self, degats: int, origine: "Entite") -> None:
+    def prendre_degats(self, degats: int, origine: "Entite | None" = None) -> None:
         self.pv -= degats
 
     def distance_to(self, entite: "Entite") -> int:
         distance = self.position.distance_to(entite.position)
         return int(distance - self.taille - entite.taille)
+
+    def distance_to_vec(self, position: Vector2) -> int:
+        distance = self.position.distance_to(position)
+        return int(distance - self.taille)
 
     def dessiner(self, surface: Surface) -> None:
         pass

@@ -1,7 +1,6 @@
 import pygame
-from pygame import Surface
-
 from entites import Entite, Equipe
+from pygame import Surface
 
 
 class Emplacement(Entite):

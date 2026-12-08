@@ -1,7 +1,8 @@
 import entites
 import gameplay
+import projectiles
 import pygame
-from entites.unite import Unite
+from unites import Unite
 
 pygame.init()
 pygame.display.set_caption("Clash Boyale")
@@ -26,6 +27,8 @@ def start() -> None:
 
 
 def update(t: float) -> None:
+    projectiles.update(t, screen)
+
     for entite in entites.get():
         if not entite.est_vivant():
             entites.destroy(entite)

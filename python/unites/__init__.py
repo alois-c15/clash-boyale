@@ -1,9 +1,8 @@
 import time
 
 import pygame
-from pygame import Surface
-
 from entites import Entite, Equipe
+from pygame import Surface
 
 
 class Unite(Entite):
@@ -21,8 +20,11 @@ class Unite(Entite):
 
         self.cible: Entite | None = None
 
-    def prendre_degats(self, degats: int, origine: "Entite") -> None:
+    def prendre_degats(self, degats: int, origine: "Entite | None" = None) -> None:
         super().prendre_degats(degats, origine)
+
+        if not origine:
+            return
 
         if not self.cible:
             self.cible = origine

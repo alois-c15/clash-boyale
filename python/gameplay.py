@@ -1,8 +1,8 @@
 from dataclasses import dataclass
 
 import entites
+from emplacements import Emplacement
 from entites import Equipe
-from entites.emplacement import Emplacement
 from pygame import Vector2
 
 

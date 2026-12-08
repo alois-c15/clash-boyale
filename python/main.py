@@ -1,5 +1,6 @@
 import entites
 import pygame
+from entites.unite import Unite
 
 pygame.init()
 pygame.display.set_caption("Clash Boyale")
@@ -10,13 +11,12 @@ is_running = True
 
 
 def start() -> None:
-    entites.create(entites.Entite, taille=40, pv_max=100)
+    entite = entites.create(Unite, taille=40, pv_max=100)
+    entite.position = pygame.Vector2(640, 360)
 
 
 def update(t: float) -> None:
     for entite in entites.get():
-        print(entite.taille, entite.pv_max)
-
         entite.dessiner(screen)
 
 

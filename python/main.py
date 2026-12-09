@@ -4,6 +4,7 @@ import projectiles
 import pygame
 from emplacements.tourelle import Tourelle
 from gameplay import GameState
+from interface import Boutton
 from unites import Unite
 
 pygame.init()
@@ -18,7 +19,21 @@ EQUIPE_2 = entites.Equipe("Equipe 2", pygame.Color(0, 0, 255))
 
 
 def start() -> None:
+    if gameplay.get_state() != GameState.ATTENTE:
+        gameplay.reset()
+
     gameplay.start_game(EQUIPE_1, EQUIPE_2)
+
+
+RESTART_BUTTON = Boutton(
+    pygame.Vector2(540, 485),
+    pygame.Vector2(200, 75),
+    couleur=pygame.Color(255, 255, 255),
+    couleur_actif=pygame.Color(175, 175, 175),
+    text="Restart",
+    text_size=35,
+    on_click=start,
+)
 
 
 def update(t: float) -> None:
@@ -48,9 +63,24 @@ def update(t: float) -> None:
             gameplay.dessiner_decks(screen)
             gameplay.check()
         case GameState.GAME_OVER:
-            print("update game_over")
-            gameplay.reset()
-            gameplay.start_game(EQUIPE_1, EQUIPE_2)
+            gameplay.get_grille().reset_actifs()
+            gameplay.update_grille(screen)
+
+            for entite in entites.get():
+                if entite.est_vivant():
+                    entite.dessiner(screen)
+            projectiles.update(t, screen)
+
+            gameplay.dessiner_decks(screen)
+
+            size = screen.get_size()
+            overlay = pygame.Surface(size, pygame.SRCALPHA)
+            rect = pygame.Rect(0, 0, size[0], size[1])
+
+            pygame.draw.rect(overlay, pygame.Color(0, 0, 0, 200), rect)
+            screen.blit(overlay)
+
+            RESTART_BUTTON.update(screen)
 
 
 def on_event(e: pygame.Event) -> None:

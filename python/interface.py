@@ -16,7 +16,7 @@ class Boutton:
         text: str = "",
         text_color: Color | None = None,
         text_size: int = 15,
-        on_click: Callable | None = None,
+        on_click: Callable[[], None] | None = None,
     ) -> None:
         self.position = position
         self.taille = taille
@@ -39,6 +39,11 @@ class Boutton:
         self.is_actif = rect.collidepoint(mouse)
         if self.is_actif:
             pygame.draw.rect(surface, self.couleur_actif, rect)
+            mouse_buttons = pygame.mouse.get_pressed()
+
+            if mouse_buttons[0] and self.on_click:
+                self.on_click()
+
         else:
             pygame.draw.rect(surface, self.couleur, rect)
 

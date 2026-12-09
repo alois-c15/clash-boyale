@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from enum import Enum
 
 import entites
 import pygame
@@ -23,13 +24,21 @@ class DataEquipe:
     deck: Deck
 
 
+class GameState(Enum):
+    ATTENTE = 0
+    EN_COMBAT = 1
+    GAME_OVER = 2
+
+
 grille: Grille | None = None
 data_equipe_1: DataEquipe | None = None
 data_equipe_2: DataEquipe | None = None
 
+game_state: GameState = GameState.ATTENTE
+
 
 def start_game(equipe_1: Equipe, equipe_2: Equipe) -> None:
-    global grille, data_equipe_1, data_equipe_2
+    global grille, data_equipe_1, data_equipe_2, game_state
 
     grille = Grille()
 
@@ -42,9 +51,11 @@ def start_game(equipe_1: Equipe, equipe_2: Equipe) -> None:
     data_equipe_1 = DataEquipe(equipe_1, creer_tours(equipe_1, pygame.Vector2(120, 300), -1), deck_1)
     data_equipe_2 = DataEquipe(equipe_2, creer_tours(equipe_2, pygame.Vector2(1160, 300), 1), deck_2)
 
+    game_state = GameState.EN_COMBAT
+
 
 def reset() -> None:
-    global grille, data_equipe_1, data_equipe_2
+    global grille, data_equipe_1, data_equipe_2, game_state
 
     if grille:
         del grille
@@ -57,6 +68,10 @@ def reset() -> None:
     if data_equipe_2:
         del data_equipe_2
     data_equipe_2 = None
+
+    entites.clear()
+
+    game_state = GameState.ATTENTE
 
 
 def update_decks(t: float) -> None:
@@ -108,6 +123,10 @@ def get_data_equipe_2() -> DataEquipe:
     return data_equipe_2
 
 
+def get_state() -> GameState:
+    return game_state
+
+
 def creer_tours(equipe: Equipe, position: Vector2, cote: int) -> Tours:
     principale = entites.create(Tourelle, equipe=equipe, taille=120, pv_max=1250, degats=50, portee=150, taille_projectile=10, vitesse_projectile=150, delais_tir=1)
     principale.position = position.copy()
@@ -127,6 +146,13 @@ def check() -> None:
         return
 
     if not data_equipe_1.tours.principale.est_vivant():
-        print(data_equipe_2.equipe.nom, "a gagné")
+        start_victoire(data_equipe_2)
     elif not data_equipe_2.tours.principale.est_vivant():
-        print(data_equipe_1.equipe.nom, "a gagné")
+        start_victoire(data_equipe_1)
+
+
+def start_victoire(equipe_vainqueur: DataEquipe) -> None:
+    global game_state
+
+    print(equipe_vainqueur.equipe.nom, "a gagné")
+    game_state = GameState.GAME_OVER

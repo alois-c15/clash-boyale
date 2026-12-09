@@ -2,8 +2,8 @@ import entites
 import gameplay
 import projectiles
 import pygame
-from decks import Deck
 from emplacements.tourelle import Tourelle
+from gameplay import GameState
 from unites import Unite
 
 pygame.init()
@@ -22,25 +22,35 @@ def start() -> None:
 
 
 def update(t: float) -> None:
-    gameplay.update_decks(t)
-    gameplay.update_grille(screen)
+    state = gameplay.get_state()
 
-    for entite in entites.get():
-        if not entite.est_vivant():
-            entites.destroy(entite)
-            continue
+    match state:
+        case GameState.ATTENTE:
+            print("attente")
+        case GameState.EN_COMBAT:
+            gameplay.update_decks(t)
+            gameplay.update_grille(screen)
 
-    for entite in entites.get():
-        if isinstance(entite, Unite | Tourelle):
-            entite.update_ciblage(entites.get())
-            entite.update_attaque(t)
+            for entite in entites.get():
+                if not entite.est_vivant():
+                    entites.destroy(entite)
+                    continue
 
-        entite.dessiner(screen)
+            for entite in entites.get():
+                if isinstance(entite, Unite | Tourelle):
+                    entite.update_ciblage(entites.get())
+                    entite.update_attaque(t)
 
-    projectiles.update(t, screen)
+                entite.dessiner(screen)
 
-    gameplay.dessiner_decks(screen)
-    gameplay.check()
+            projectiles.update(t, screen)
+
+            gameplay.dessiner_decks(screen)
+            gameplay.check()
+        case GameState.GAME_OVER:
+            print("update game_over")
+            gameplay.reset()
+            gameplay.start_game(EQUIPE_1, EQUIPE_2)
 
 
 def on_event(e: pygame.Event) -> None:

@@ -81,6 +81,12 @@ def get() -> list[Entite]:
     return liste_globale
 
 
+def clear() -> None:
+    for entite in liste_globale:
+        del entite
+    liste_globale.clear()
+
+
 def destroy(entite: Entite) -> None:
     if entite in liste_globale:
         liste_globale.remove(entite)

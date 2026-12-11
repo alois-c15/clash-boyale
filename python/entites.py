@@ -9,9 +9,10 @@ from pygame import Color, Surface, Vector2
 class Equipe:
     nom: str
     couleur: Color
+    cote: int
 
     def __hash__(self) -> int:
-        return hash((self.nom, type(self.couleur)))
+        return hash((self.nom, type(self.couleur), self.cote))
 
 
 class Entite:

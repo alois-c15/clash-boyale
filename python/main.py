@@ -14,8 +14,8 @@ screen = pygame.display.set_mode((1280, 720))
 clock = pygame.Clock()
 is_running = True
 
-EQUIPE_1 = entites.Equipe("Equipe 1", pygame.Color(255, 0, 0))
-EQUIPE_2 = entites.Equipe("Equipe 2", pygame.Color(0, 0, 255))
+EQUIPE_1 = entites.Equipe("Equipe 1", pygame.Color(255, 0, 0), -1)
+EQUIPE_2 = entites.Equipe("Equipe 2", pygame.Color(0, 0, 255), 1)
 
 
 def start() -> None:
@@ -95,9 +95,9 @@ def on_event(e: pygame.Event) -> None:
         deck_2 = gameplay.get_data_equipe_2().deck
 
         if e.key == pygame.K_LSHIFT:
-            deck_1.spawn(grille.vers_centre_case(deck_1.curseur))
+            deck_1.spawn(grille.vers_centre_case(deck_1.curseur), grille)
         elif e.key == pygame.K_RSHIFT:
-            deck_2.spawn(grille.vers_centre_case(deck_2.curseur))
+            deck_2.spawn(grille.vers_centre_case(deck_2.curseur), grille)
 
         if e.key == pygame.K_a:
             deck_1.selection_down()

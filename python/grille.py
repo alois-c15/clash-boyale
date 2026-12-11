@@ -33,6 +33,9 @@ class Grille:
     def ajouter_actif(self, vector: Vector2) -> None:
         self.cases_actives.append(vector)
 
+    def get_cote(self, position: Vector2) -> int:
+        return -1 if abs(position.x) // 2 < self.LARGEUR * self.TAILLE_CASE else 1
+
     def reset_actifs(self) -> None:
         self.cases_actives.clear()
 

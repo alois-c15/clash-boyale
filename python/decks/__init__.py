@@ -1,5 +1,6 @@
 import pygame
 from entites import Equipe
+from grille import Grille
 from pygame import Surface, Vector2
 from pygame.color import Color
 from unites import Unite
@@ -7,9 +8,9 @@ from unites import Unite
 from .carte import Carte
 
 CARTES_DISPONIBLES: list[Carte] = [
-    Carte("Chevalier", 3, Unite, taille=40, pv_max=100, vitesse=85, degats=25, portee=6, duree_attaque=0.95),
-    Carte("Gargouille", 2, Unite, taille=25, pv_max=65, vitesse=105, degats=15, portee=3, duree_attaque=0.75),
-    Carte("Géant", 3, Unite, taille=80, pv_max=230, vitesse=45, degats=85, portee=9, duree_attaque=1.45),
+    Carte("Chevalier", 3, True, Unite, taille=40, pv_max=100, vitesse=85, degats=25, portee=6, duree_attaque=0.95),
+    Carte("Gargouille", 2, True, Unite, taille=25, pv_max=65, vitesse=105, degats=15, portee=3, duree_attaque=0.75),
+    Carte("Géant", 3, True, Unite, taille=80, pv_max=230, vitesse=45, degats=85, portee=9, duree_attaque=1.45),
 ]
 
 
@@ -48,8 +49,14 @@ class Deck:
 
         print(self.equipe.nom, "selection:", CARTES_DISPONIBLES[self._select].nom)
 
-    def spawn(self, position: Vector2) -> None:
+    def spawn(self, position: Vector2, grille: Grille) -> None:
         carte = CARTES_DISPONIBLES[self._select]
+
+        cote = grille.get_cote(position)
+        if cote != self.equipe.cote and carte.placement_limite:
+            print("mauvais cote pour spawn", carte.nom)
+            return
+
         if self.elixir < carte.cout:
             print("pas assez d'elixir pour spawn", carte.nom)
             return

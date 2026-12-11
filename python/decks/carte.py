@@ -3,9 +3,11 @@ from pygame import Vector2
 
 
 class Carte:
-    def __init__(self, nom: str, cout: int, base: type[entites.Entite], **kwargs) -> None:
+    def __init__(self, nom: str, cout: int, placement_limite: bool, base: type[entites.Entite], **kwargs) -> None:
         self.nom = nom
         self.cout = cout
+
+        self.placement_limite = placement_limite
 
         self._base = base
         self._kwargs = kwargs

@@ -91,7 +91,7 @@ class Deck:
 
         self.curseur -= direction * self.VITESSE_CURSEUR * t
 
-    def dessiner(self, surface: Surface, cote: int) -> None:
+    def dessiner(self, surface: Surface, cote: int, grille: Grille) -> None:
         pos_x = 30 if cote == -1 else 1250
         direction = -1 if cote == 1 else 1
 
@@ -123,6 +123,15 @@ class Deck:
         couleur.a = 195
 
         overlay = Surface(surface.get_size(), pygame.SRCALPHA)
+
+        carte = CARTES_DISPONIBLES[self._select]
+        taille = carte.get_arg("taille")
+        if taille and type(taille) == int:
+            cote = grille.get_cote(self.curseur)
+            couleur_rayon = Color(255, 255, 255, 175) if cote == self.equipe.cote or not carte.placement_limite else Color(255, 0, 0, 175)
+
+            pygame.draw.circle(overlay, couleur_rayon, grille.vers_centre_case(self.curseur), taille // 2, 4)
+
         pygame.draw.circle(overlay, couleur, self.curseur, 5)
         pygame.draw.circle(overlay, Color(255, 255, 255, 215), self.curseur, 5, 1)
 

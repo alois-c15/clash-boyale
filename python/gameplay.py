@@ -83,11 +83,11 @@ def update_decks(t: float) -> None:
 
 
 def dessiner_decks(surface: Surface) -> None:
-    if not data_equipe_1 or not data_equipe_2:
+    if not data_equipe_1 or not data_equipe_2 or not grille:
         return
 
-    data_equipe_1.deck.dessiner(surface, -1)
-    data_equipe_2.deck.dessiner(surface, 1)
+    data_equipe_1.deck.dessiner(surface, -1, grille)
+    data_equipe_2.deck.dessiner(surface, 1, grille)
 
 
 def update_grille(surface: Surface) -> None:

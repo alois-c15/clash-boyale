@@ -15,3 +15,6 @@ class Carte:
     def spawn(self, equipe: entites.Equipe, position: Vector2) -> None:
         entite = entites.create(self._base, equipe=equipe, **self._kwargs)
         entite.position = position
+
+    def get_arg(self, nom: str):
+        return self._kwargs.get(nom)
